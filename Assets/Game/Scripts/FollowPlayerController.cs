@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class CameraPositionController : MonoBehaviour
+public class FollowPlayerController : MonoBehaviour
 {
     [SerializeField] private Transform target;
 

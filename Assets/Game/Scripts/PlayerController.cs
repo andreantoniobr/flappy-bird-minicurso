@@ -8,6 +8,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float speed = 6f;
     [SerializeField] private float flapStrength = 10f;
 
+    public static event Action FlapEvent;
+
     private float verticalVelocity = 0f;
 
     void Update()
@@ -17,6 +19,7 @@ public class PlayerController : MonoBehaviour
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             verticalVelocity = flapStrength; 
+            FlapEvent?.Invoke();
         }
 
         // Aplica gravidade na velocidade
